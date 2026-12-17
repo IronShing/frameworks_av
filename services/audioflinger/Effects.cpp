@@ -2996,6 +2996,12 @@ static const effect_uuid_t SL_AXFX_ = // f35cb927-a887-4f3d-847f-770634486d53
 { 0xf35cb927, 0xa887, 0x4f3d, 0x847f, {0x77, 0x06, 0x34, 0x48, 0x6d, 0x53} };
 const effect_uuid_t * const SL_AXFX = &SL_AXFX_;
 
+// NX809J: the system loudness daemon runs a Loudness Enhancer on OUTPUT_MIX; keep it active
+// when a per-session effect panel (AudioFX) enables its EQ.
+static const effect_uuid_t SL_LOUDNESS_ENHANCER_ = // fe3199be-aed0-413f-87bb-11260eb63cf1
+{ 0xfe3199be, 0xaed0, 0x413f, 0x87bb, {0x11, 0x26, 0x0e, 0xb6, 0x3c, 0xf1} };
+const effect_uuid_t * const SL_LOUDNESS_ENHANCER = &SL_LOUDNESS_ENHANCER_;
+
 /* static */
 bool EffectChain::isEffectEligibleForBtNrecSuspend_l(const effect_uuid_t* type) {
     // Only NS and AEC are suspended when BtNRec is off
@@ -3020,6 +3026,7 @@ bool EffectChain::isEffectEligibleForSuspend(const effect_descriptor_t& desc)
           (memcmp(&desc.type, SL_IID_DAP_OFFLOAD, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_V4A_RE, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_AXFX, sizeof(effect_uuid_t)) == 0) ||
+          (memcmp(&desc.type, SL_LOUDNESS_ENHANCER, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DYNAMICSPROCESSING, sizeof(effect_uuid_t)) == 0)))) {
         return false;
     }
